@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container py-5">
+
+        <h1 class="text-center mb-5">
+
+            Favorite Cities
+
+        </h1>
+
+        <div class="row g-4">
+
+            {% for weather in weather_cards %}
+
+                <div class="col-md-4">
+
+                    <div class="glass-card p-4 text-center">
+
+                        <h3>
+
+                            {{ weather.name }}
+
+                        </h3>
+
+                        <h1>
+
+                            {{ weather.main.temp }}°C
+
+                        </h1>
+
+                        <p>
+
+                            {{ weather.weather.0.description }}
+
+                        </p>
+
+                        <a href="/dashboard/?city={{ weather.name }}"
+                           class="btn btn-primary rounded-pill mt-3">
+
+                            View Weather
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="text-center">
+
+                    <h4>
+
+                        No favorite cities added.
+
+                    </h4>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

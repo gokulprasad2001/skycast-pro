@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-5">
+
+            <!-- Left Content -->
+            <div class="col-lg-6">
+
+                <span class="hero-badge">
+                    🌤 Real-Time Weather Intelligence
+                </span>
+
+                <h1 class="hero-title mt-4">
+                    Smart Weather Forecasts
+                    for Your Daily Life
+                </h1>
+
+                <p class="hero-subtitle mt-4">
+                    Get real-time weather updates, AQI insights,
+                    7-day forecasts, humidity, wind speed,
+                    UV index, and more with beautiful analytics.
+                </p>
+
+                <!-- Search Form -->
+<form method="GET"
+      action="{% url 'dashboard' %}"
+      class="search-form mt-5">
+
+    <div class="search-box">
+
+        <input type="text"
+               name="city"
+               class="form-control search-input"
+               placeholder="Search any city..."
+               required>
+
+        <button type="submit"
+                class="btn search-btn">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+    </div>
+
+</form>
+
+<!-- Hidden Location Form -->
+<form id="location-form"
+      method="GET"
+      action="{% url 'dashboard' %}">
+
+    <input type="hidden"
+           name="lat"
+           id="latitude">
+
+    <input type="hidden"
+           name="lon"
+           id="longitude">
+
+</form>
+
+<!-- CTA Buttons -->
+<div class="hero-buttons mt-4 d-flex gap-3 flex-wrap">
+
+    <a href="{% url 'dashboard' %}"
+       class="btn btn-primary btn-lg rounded-pill px-4">
+
+        Explore Forecast
+
+    </a>
+
+    <button type="button"
+            id="location-btn"
+            class="btn btn-outline-light btn-lg rounded-pill px-4">
+
+        <i class="fa-solid fa-location-crosshairs"></i>
+
+        Use Current Location
+
+    </button>
+
+</div>
+
+            </div>
+
+            <!-- Right Weather Card -->
+            <div class="col-lg-6">
+
+                <div class="weather-card glass-card">
+
+                    <!-- Weather Icon -->
+                    <div class="weather-icon">
+
+                        <i class="fa-solid fa-cloud-sun"></i>
+
+                    </div>
+
+                    {% if weather %}
+
+                        <h2 class="city-name">
+                            {{ weather.name }}
+                        </h2>
+
+                        <h1 class="temperature">
+                            {{ weather.main.temp }}°C
+                        </h1>
+
+                        <p class="weather-description">
+                            {{ weather.weather.0.description }}
+                        </p>
+
+                        <!-- Weather Details -->
+                        <div class="weather-details mt-4">
+
+                            <div class="detail-card">
+
+                                <i class="fa-solid fa-droplet"></i>
+
+                                <h6>Humidity</h6>
+
+                                <p>
+                                    {{ weather.main.humidity }}%
+                                </p>
+
+                            </div>
+
+                            <div class="detail-card">
+
+                                <i class="fa-solid fa-wind"></i>
+
+                                <h6>Wind</h6>
+
+                                <p>
+                                    {{ weather.wind.speed }} km/h
+                                </p>
+
+                            </div>
+
+                            <div class="detail-card">
+
+                                <i class="fa-solid fa-temperature-half"></i>
+
+                                <h6>Feels Like</h6>
+
+                                <p>
+                                    {{ weather.main.feels_like }}°C
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="empty-state">
+
+                            <i class="fa-solid fa-cloud"></i>
+
+                            <h3 class="mt-4">
+                                Search for a city
+                            </h3>
+
+                            <p>
+                                Get live weather updates instantly.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="section-title">
+                Premium Weather Features
+            </h2>
+
+            <p class="section-subtitle">
+                Everything you need in one intelligent platform.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Feature 1 -->
+            <div class="col-md-4">
+
+                <div class="feature-card glass-card">
+
+                    <i class="fa-solid fa-cloud-bolt feature-icon"></i>
+
+                    <h4>
+                        Real-Time Forecast
+                    </h4>
+
+                    <p>
+                        Accurate live weather data updated instantly.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="col-md-4">
+
+                <div class="feature-card glass-card">
+
+                    <i class="fa-solid fa-chart-line feature-icon"></i>
+
+                    <h4>
+                        Weather Analytics
+                    </h4>
+
+                    <p>
+                        Interactive charts and advanced weather insights.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-md-4">
+
+                <div class="feature-card glass-card">
+
+                    <i class="fa-solid fa-location-dot feature-icon"></i>
+
+                    <h4>
+                        Location Tracking
+                    </h4>
+
+                    <p>
+                        Automatically detect your local weather conditions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const locationBtn = document.getElementById("location-btn");
+
+    if (locationBtn) {
+
+        locationBtn.addEventListener("click", function () {
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(
+
+                    function(position) {
+
+                        document.getElementById("latitude").value =
+                            position.coords.latitude;
+
+                        document.getElementById("longitude").value =
+                            position.coords.longitude;
+
+                        document.getElementById("location-form").submit();
+                    },
+
+                    function(error) {
+
+                        alert(
+                            "Unable to get your location. Please allow location access."
+                        );
+
+                        console.error(error);
+                    }
+
+                );
+
+            } else {
+
+                alert(
+                    "Geolocation is not supported by this browser."
+                );
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

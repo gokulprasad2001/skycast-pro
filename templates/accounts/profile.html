@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="glass-card p-5">
+
+        <!-- User Profile -->
+
+        <div class="text-center mb-4">
+
+            <img src="{{ profile.profile_image.url }}"
+                 class="rounded-circle mb-3"
+                 width="120">
+
+            <h2>
+
+                {{ request.user.username }}
+
+            </h2>
+
+            <p>
+
+                {{ request.user.email }}
+
+            </p>
+
+        </div>
+
+        <hr>
+
+        <!-- Theme Preference -->
+
+        <h4 class="mb-3">
+
+            Theme Preference
+
+        </h4>
+
+        {% if profile.dark_mode %}
+
+            <p>Dark Mode Enabled</p>
+
+        {% else %}
+
+            <p>Light Mode Enabled</p>
+
+        {% endif %}
+
+        <hr>
+
+        <!-- Favorite Cities -->
+
+        <h4 class="mb-3">
+
+            Favorite Cities
+
+        </h4>
+
+        <ul>
+
+            {% for city in favorites %}
+
+                <li>
+
+                    {{ city.city_name }}
+
+                </li>
+
+            {% empty %}
+
+                <li>No favorite cities added</li>
+
+            {% endfor %}
+
+        </ul>
+
+        <hr>
+
+        <!-- Search History -->
+
+        <h4 class="mb-3">
+
+            Search History
+
+        </h4>
+
+        <ul>
+
+            {% for item in history %}
+
+                <li>
+
+                    {{ item.city_name }}
+
+                </li>
+
+            {% empty %}
+
+                <li>No search history</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+{% endblock %}

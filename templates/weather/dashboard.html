@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% if weather %}
+
+<!-- DASHBOARD SECTION -->
+<section class="dashboard-section"
+         data-weather="{{ weather.weather.0.main|default:'Clear' }}">
+
+    <!-- PARTICLES BACKGROUND -->
+    <div id="particles-js"></div>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="spinner-border text-light" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <div class="container py-5 position-relative">
+
+        <!-- WEATHER CARD -->
+        <div class="glass-card weather-card mb-5 text-center p-5 fade-in">
+
+            <div class="weather-icon mb-4">
+
+                {% if weather.weather.0.main == "Rain" %}
+                    <i class="fa-solid fa-cloud-rain"></i>
+
+                {% elif weather.weather.0.main == "Clouds" %}
+                    <i class="fa-solid fa-cloud floating-cloud"></i>
+
+                {% elif weather.weather.0.main == "Clear" %}
+                    <i class="fa-solid fa-sun sun-glow"></i>
+
+                {% else %}
+                    <i class="fa-solid fa-cloud-sun"></i>
+                {% endif %}
+
+            </div>
+
+            <h2 class="city-name mb-3">
+                {{ weather.name }}
+            </h2>
+
+            <h1 class="temperature display-1 fw-bold mb-3">
+                {{ weather.main.temp }}°C
+            </h1>
+
+            <p class="weather-description text-capitalize mb-4">
+                {{ weather.weather.0.description }}
+            </p>
+
+            {% if user.is_authenticated %}
+            <a href="{% url 'save_favorite' %}?city={{ weather.name }}"
+               class="btn btn-warning rounded-pill px-4 py-2">
+                <i class="fa-solid fa-heart"></i>
+                Save City
+            </a>
+            {% endif %}
+
+        </div>
+
+        <!-- WEATHER DETAILS -->
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-3">
+                <div class="glass-card detail-card text-center p-4">
+                    <i class="fa-solid fa-droplet fs-2 mb-3"></i>
+                    <h5>Humidity</h5>
+                    <p class="fs-4">{{ weather.main.humidity }}%</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="glass-card detail-card text-center p-4">
+                    <i class="fa-solid fa-wind fs-2 mb-3"></i>
+                    <h5>Wind Speed</h5>
+                    <p class="fs-4">{{ weather.wind.speed }} km/h</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="glass-card detail-card text-center p-4">
+                    <i class="fa-solid fa-gauge fs-2 mb-3"></i>
+                    <h5>Pressure</h5>
+                    <p class="fs-4">{{ weather.main.pressure }} hPa</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="glass-card detail-card text-center p-4">
+                    <i class="fa-solid fa-temperature-half fs-2 mb-3"></i>
+                    <h5>Feels Like</h5>
+                    <p class="fs-4">{{ weather.main.feels_like }}°C</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CHARTS -->
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+                <div class="glass-card chart-card p-4">
+                    <h4 class="dashboard-title mb-4">
+                        Temperature Trend
+                    </h4>
+
+                    <div style="height:320px;">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-card chart-card p-4">
+                    <h4 class="dashboard-title mb-4">
+                        Humidity Levels
+                    </h4>
+
+                    <div style="height:320px;">
+                        <canvas id="humidityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% else %}
+
+<!-- ERROR SCREEN -->
+
+<div class="container py-5 mt-5">
+
+    <div class="alert alert-danger text-center">
+
+        <h4>
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Weather Data Unavailable
+        </h4>
+
+        <p class="mb-0">
+            Unable to fetch weather information.
+            Check your internet connection,
+            API key, or OpenWeather service status.
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
